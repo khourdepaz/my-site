@@ -77,7 +77,9 @@ h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
 #toast{position:fixed;left:0;right:0;bottom:26px;text-align:center;color:var(--ink);font-size:16px;padding:0 24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#toast span{display:inline-block;background:var(--bg);padding:8px 14px;border:1px solid var(--line);border-radius:10px}#toast a{font-weight:500;text-decoration:underline;text-underline-offset:4px}#toast.on{opacity:1;visibility:visible}
 /* opening */
 #open{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;color:var(--ink);font-weight:300;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;transition:opacity .7s ease .5s,visibility 0s 1.2s;cursor:pointer}#open.out{opacity:0;visibility:hidden;pointer-events:none}#otxt{transition:opacity .45s ease}#open.out #otxt{opacity:0}
-@media(max-width:640px){header{padding:10px 24px 0;grid-template-columns:1fr auto;gap:0}nav{grid-row:2;grid-column:1/-1;gap:22px}footer{height:170px}body{min-height:calc(100lvh + 24px)}}
+@media(max-width:640px){header{padding:10px 24px 0;grid-template-columns:1fr auto;gap:0}nav{grid-row:2;grid-column:1/-1;gap:22px}footer{height:150px;overflow:visible}
+/* the bed sits where it always did, and its stems run on down behind Safari's toolbar to the edge of the screen */
+#tulips{--root:120px;height:calc(100% + var(--root))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* phones keep the favorites lists sliding open, even with Reduce Motion on */
 @media(max-width:640px) and (prefers-reduced-motion:reduce){.wheel{transition:height .45s cubic-bezier(.4,0,.2,1),opacity .3s,visibility .45s,margin .45s!important}}
@@ -155,7 +157,7 @@ const Tulips=(()=>{
     then pink, yellow, white and purple */
  const COLORS=[["#dd3e52","#ae1e38"],["#f898bb","#e06a96"],["#f8d26d","#e9b248"],["#f6eee1","#d3c4ae"],["#b69ce5","#8966c3"]],MIX=[1,1,1,2,2,3,3,4,4];
  const GREENS={light:["#728a3a","#8ea24c","#283826"],dark:["#7a9241","#91a552","#3e5a38"]};
- let cv,c,W=0,H=0,D=1,sprites=null,made="",plants=[],field=new Float32Array(0),next=new Float32Array(0),raf=0,last=0,t=0,seen=false,puff=4,still=false;const CELL=14;
+ let cv,c,E=0,W=0,H=0,D=1,sprites=null,made="",plants=[],field=new Float32Array(0),next=new Float32Array(0),raf=0,last=0,t=0,seen=false,puff=4,still=false;const CELL=14;
  let sd=11;const R=(a=0,b=1)=>{sd=sd*16807%2147483647;return a+(b-a)*sd/2147483647},pick=a=>a[Math.floor(R()*a.length)];
  const petal=(x,w,h,lean,tip)=>{x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-w*.72,-h*.08,-w*.78+lean*.4,-h*.62,lean-tip,-h);x.bezierCurveTo(lean+w*.18,-h*.93,w*.8+lean*.4,-h*.58,w*.62,-h*.2);x.bezierCurveTo(w*.45,-h*.02,w*.2,0,0,0);x.closePath()};
  const vein=(x,h,lean,col,n)=>{x.strokeStyle=col;x.lineWidth=.8;for(let i=0;i<n;i++){const o=(i-(n-1)/2)*4;x.beginPath();x.moveTo(o*.35,-h*.12);x.quadraticCurveTo(o*1.2,-h*.5,lean*.8+o*.4,-h*(.8-Math.abs(o)*.02));x.stroke()}};
@@ -174,29 +176,29 @@ const Tulips=(()=>{
    x.fillStyle=GREENS[mode][1];for(const q of[-.5,0,.5]){x.beginPath();x.moveTo(q*w-3.2,2);x.quadraticCurveTo(q*w*1.1-1,-5,q*w*1.15,-9+Math.abs(q)*5);x.quadraticCurveTo(q*w*1.1+1.5,-4,q*w+3.2,2);x.fill()}x.restore()},60+k*2+v,1.45,.8)));
   const G=GREENS[mode],leaves=G.map((g,k)=>[0,1,2].map(v=>{const w=[8.5,10.5,7][v];return part(40,140,x=>{x.translate(20,136);x.beginPath();x.moveTo(-1.5,0);x.bezierCurveTo(-w*1.25,-34,-w*1.1,-86,[2,-3,1][v],-130);x.bezierCurveTo(w*1.05,-92,w*1.3,-38,2,0);x.fillStyle=g;x.fill();x.strokeStyle=k===2?G[0]:G[2];x.lineWidth=.9;x.beginPath();x.moveTo(0,-6);x.quadraticCurveTo(1,-60,[2,-3,1][v],-116);x.stroke();x.lineWidth=.55;for(const q of[-1,1]){x.beginPath();x.moveTo(q*2.5,-14);x.quadraticCurveTo(q*w*.62,-60,q*1.5,-102);x.stroke()}},80+k*3+v,1.7,k===2?.8:1)}));
   sprites={heads,buds,leaves,stem:G[0],stem2:G[2]};made=mode+S};
- const plant=()=>{sd=23;plants=[];const phone=W<700,sp=RECIPE.spacing*(phone?.92:1),base=Math.min(1.02,H/205)*RECIPE.height;let prev=-1,up=1,bud=true,head=-99;
+ const plant=()=>{sd=23;plants=[];const phone=W<700,sp=RECIPE.spacing*(phone?.92:1),base=Math.min(1.02,(H-E)/205)*RECIPE.height;let prev=-1,up=1,bud=true,head=-99;
   for(let x=-8;x<W+16;x+=sp*R(.8,1.2)){const u=x/W,edge=RECIPE.middle+(RECIPE.rightCorner-RECIPE.middle)*Math.pow(Math.max(0,(u-.5)/.5),1.7)+(RECIPE.leftCorner-RECIPE.middle)*Math.pow(Math.max(0,(.42-u)/.42),1.6),clump=.86+.2*Math.sin(u*W/88+1)+.12*Math.sin(u*W/37);
-   const h=Math.min(H-52,112*base*edge*clump*(1+(up=-up)*.13)*R(.93,1.07)),big=R(.84,1.02)*RECIPE.headSize*(phone?.86:.92);let k;do k=pick(MIX);while(k===prev);prev=k;const n=R()<.55?2:1;
+   const h=Math.min(H-E-52,112*base*edge*clump*(1+(up=-up)*.13)*R(.93,1.07)),big=R(.84,1.02)*RECIPE.headSize*(phone?.86:.92);let k;do k=pick(MIX);while(k===prev);prev=k;const n=R()<.55?2:1;
    bud=!bud&&R()<RECIPE.buds;const tall=Math.max(20,h);let lean=R(-.09,.09);const gap=20*(phone?.95:1);if(x+Math.sin(lean)*tall<head+gap)lean=Math.asin(Math.min(.3,(head+gap-x)/tall));head=x+Math.sin(lean)*tall;
    plants.push({x,h:tall,lean,k,v:Math.floor(R(0,3)),bud,s:big,a:0,w:0,m:R(.85,1.25),ph:R(0,6.3),z:R(),dark:R()<.3,flat:R(-.12,.12),leaves:Array.from({length:n},(_,i)=>({g:pick([0,0,1,2,2]),v:Math.floor(R(0,3)),l:Math.max(.34,h/140*R(.62,.98))*RECIPE.leafSize,r:(i%2?1:-1)*R(.1,.5),b:(i%2?1:-1)*R(.1,.55),o:R(-5,5),front:R()<.4}))})}
   plants.sort((a,b)=>b.h-a.h+(a.z-b.z)*26);
   /* the one red tulip: the tallest open spot right of the middle, drawn in front so nothing hides it */
   const spot=plants.filter(p=>p.x>W*.6&&p.x<W*.78).sort((a,b)=>b.h-a.h)[0]||plants[0];if(spot){Object.assign(spot,{k:0,bud:false,v:0});plants.splice(plants.indexOf(spot),1);plants.push(spot);
-   const link=document.getElementById("red");if(link){link.style.left=spot.x+Math.sin(spot.lean)*spot.h+"px";link.style.top=H+4-Math.cos(spot.lean)*spot.h-24*spot.s+"px"}}field=new Float32Array(Math.ceil(W/CELL)+4);next=new Float32Array(field.length)};
+   const link=document.getElementById("red");if(link){link.style.left=spot.x+Math.sin(spot.lean)*(spot.h+E)+"px";link.style.top=H+4-Math.cos(spot.lean)*(spot.h+E)-24*spot.s+"px"}}field=new Float32Array(Math.ceil(W/CELL)+4);next=new Float32Array(field.length)};
  const wind=dt=>{// air: pushes spread sideways and die down, so a brush of the hand rolls along the bed
   const n=field.length;for(let i=0;i<n;i++){const a=field[Math.max(0,i-1)],b=field[i],d=field[Math.min(n-1,i+1)],up=b>0?a:d;next[i]=(b+(a+d-2*b)*Math.min(.45,dt*13)+(up-b)*Math.min(.5,Math.abs(b)*dt*7))*Math.exp(-dt*1.25)}[field,next]=[next,field];
   puff-=dt;if(puff<0){puff=5+Math.random()*6;gust(Math.random()<.7?-20:W*Math.random(),(.1+Math.random()*.1)*RECIPE.breeze,90)}};
  const gust=(x,f,r)=>{for(let i=0;i<field.length;i++){const d=(i*CELL-x)/r;field[i]=Math.max(-.32,Math.min(.32,field[i]+f*Math.exp(-d*d)))}};
  const step=dt=>{t+=dt;wind(dt);for(const p of plants){const i=Math.max(0,Math.min(field.length-2,p.x/CELL)),j=Math.floor(i),f=field[j]+(field[j+1]-field[j])*(i-j),tall=.6+p.h/170,air=f+(.07*Math.sin(t*.9-p.x*.006)+.03*Math.sin(t*1.9-p.x*.017+p.ph*.3))*RECIPE.breeze,mass=p.m*tall*RECIPE.weight;
    p.w+=(air*9.5*tall-p.a*21/tall-p.w*3.1)/mass*dt;p.a+=p.w*dt;p.a=Math.max(-.3,Math.min(.3,p.a))}};
- const leaf=(l,p)=>{const im=sprites.leaves[l.g][l.v],N=9,LL=140*l.l,sh=im.height/N,ww=40*Math.min(1.05,.42+l.l*.62);c.save();c.translate(p.x+l.o,H+7);c.rotate(l.r*.55+p.lean*.4);const bend=(l.b+p.a*1.15)/N;for(let i=0;i<N;i++){c.rotate(bend*(.35+i/N*1.4));c.drawImage(im,0,im.height-(i+1)*sh,im.width,sh,-ww/2,-LL/N-.5,ww,LL/N+1.3);c.translate(0,-LL/N)}c.restore()};
+ const leaf=(l,p)=>{const im=sprites.leaves[l.g][l.v],N=9,L0=140*l.l,LL=L0+E,sh=im.height/N,ww=40*Math.min(1.05,.42+l.l*.62);c.save();c.translate(p.x+l.o,H+7);c.rotate(l.r*.55+p.lean*.4);const bend=(l.b+p.a*1.15)/N*L0/LL;for(let i=0;i<N;i++){c.rotate(bend*(.35+i/N*1.4));c.drawImage(im,0,im.height-(i+1)*sh,im.width,sh,-ww/2,-LL/N-.5,ww,LL/N+1.3);c.translate(0,-LL/N)}c.restore()};
  const draw=()=>{c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);for(const p of plants){for(const l of p.leaves)if(!l.front)leaf(l,p);
-   const a=p.lean+p.a*.78,L=p.h,tx=p.x+Math.sin(a)*L,ty=H+4-Math.cos(a)*L,mx=p.x+Math.sin(p.lean*.4+p.a*.18)*L*.55,my=H+4-L*.55;c.strokeStyle=p.dark?sprites.stem2:sprites.stem;c.lineWidth=2.3*p.s+.3;c.lineCap="round";c.beginPath();c.moveTo(p.x,H+6);c.quadraticCurveTo(mx,my,tx,ty);c.stroke();
+   const L=p.h+E,a=p.lean+p.a*.78*p.h/L,tx=p.x+Math.sin(a)*L,ty=H+4-Math.cos(a)*L,mx=p.x+Math.sin(p.lean*.4+p.a*.18*p.h/L)*L*.55,my=H+4-L*.55;c.strokeStyle=p.dark?sprites.stem2:sprites.stem;c.lineWidth=2.3*p.s+.3;c.lineCap="round";c.beginPath();c.moveTo(p.x,H+6);c.quadraticCurveTo(mx,my,tx,ty);c.stroke();
    const dir=Math.atan2(tx-mx,my-ty),fl=p.w*.05;c.save();c.translate(tx,ty+2);c.rotate(dir+p.flat+p.a*.12);c.scale(p.s,p.s);if(p.bud)c.drawImage(sprites.buds[p.k][p.v%2],-22,-53,44,58);else{const h=sprites.heads[p.k][p.v],put=(im,r)=>{c.save();c.rotate(r);c.drawImage(im,-30,-53,60,58);c.restore()};put(h.back,fl*.5);put(h.left,-Math.abs(fl)*.7+fl);put(h.right,Math.abs(fl)*.7+fl);put(h.front,fl*.35)}c.restore();
    for(const l of p.leaves)if(l.front)leaf(l,p)}};
  const loop=n=>{const dt=Math.min(.034,(n-last)/1000);last=n;step(dt);draw();raf=requestAnimationFrame(loop)};
  const run=()=>{cancelAnimationFrame(raf);if(still)return draw();if(seen&&!document.hidden){last=performance.now();raf=requestAnimationFrame(loop)}};
- const size=()=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w||!h)return;const m=document.documentElement.dataset.mode==="dark"?"dark":"light";const re=w!==W||h!==H||d!==D;if(re){W=w;H=h;D=d;cv.width=W*D;cv.height=H*D}if(!sprites||made!==m+Math.min(2,D)*1.15)make(m);if(re)plant();draw()};
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w||!h)return;const m=document.documentElement.dataset.mode==="dark"?"dark":"light";const re=w!==W||h!==H||d!==D;if(re){E=parseFloat(getComputedStyle(cv).getPropertyValue("--root"))||0;W=w;H=h;D=d;cv.width=W*D;cv.height=H*D}if(!sprites||made!==m+Math.min(2,D)*1.15)make(m);if(re)plant();draw()};
  return{RECIPE,start(canvas){cv=canvas;c=cv.getContext("2d");still=matchMedia("(prefers-reduced-motion: reduce)").matches;size();new ResizeObserver(size).observe(cv);new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()}).observe(cv);document.addEventListener("visibilitychange",run);
    let px=null,py,pt;addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(px!==null&&!still){const dt=Math.max(8,e.timeStamp-pt),v=(x-px)/dt,near=y>-30?1:Math.max(0,1+(y+30)/70);if(near>0&&Math.abs(v)<20)gust(x,Math.max(-.2,Math.min(.2,v*.12))*near*RECIPE.brush,58)}px=x;py=y;pt=e.timeStamp},{passive:true});addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")px=null});
    cv.addEventListener("pointerdown",e=>{if(still)return;const x=e.clientX-cv.getBoundingClientRect().left;gust(x-55,-.2,45);gust(x+55,.2,45)})},
