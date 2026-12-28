@@ -36,19 +36,19 @@ html{overflow-x:clip}body{width:100vw}main,footer{transition:opacity .5s cubic-b
 #hi{display:inline-flex;flex-wrap:wrap;gap:0 .5em;color:var(--hi)}
 .fa{font-family:Vazirmatn,Tahoma,sans-serif}
 .icons{margin-top:1.5em;display:flex;gap:10px}
-.icons a{width:44px;height:44px;display:grid;place-items:center}.icons a:first-child{margin-left:-3px}.icons canvas{width:38px;height:38px;display:block;grid-area:1/1;will-change:transform,opacity;backface-visibility:hidden;transition:transform .5s cubic-bezier(.25,.8,.35,1),opacity .15s}.icons canvas+canvas{opacity:0;transition:transform .5s cubic-bezier(.25,.8,.35,1),opacity .35s .1s}
+.icons a{width:44px;height:44px;display:grid;place-items:center}.icons a:first-child{margin-left:-3px}.icons canvas{width:38px;height:38px;display:block;grid-area:1/1;will-change:transform,opacity;backface-visibility:hidden;transition:transform .28s cubic-bezier(.25,.8,.35,1),opacity .1s}.icons canvas+canvas{opacity:0;transition:transform .28s cubic-bezier(.25,.8,.35,1),opacity .18s .04s}
 /* the picture moves, not the link, so the pointer can't fall off it; springy going up, a plain glide coming back */
 .icons a:hover canvas{transform:translateY(-3px) rotate(-3deg)}.icons a:hover canvas+canvas,.icons a:focus-visible canvas+canvas,.icons a:active canvas+canvas{opacity:1;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}.icons a:hover canvas:first-child,.icons a:focus-visible canvas:first-child,.icons a:active canvas:first-child{opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s .12s}
 /* notes */
 #v-notes,#v-read{padding:clamp(28px,9vh,96px) 0 70px}
 h1{font-weight:500;font-size:17px;line-height:1.65;color:var(--ink);margin:0;text-wrap:balance}
 h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
-#v-notes .sub{margin:2px 0 0;font-size:14px;color:var(--soft);text-wrap:balance}.sub a{color:inherit;padding:8px 4px;margin:0 -4px}.sub a:hover,.sub a:focus-visible{font-weight:600}
+#v-notes .sub{margin:2px 0 0;font-size:14px;color:var(--soft);text-wrap:balance}.sub a{color:inherit;padding:8px 4px;margin:0 -4px}.sub a:hover,.sub a:focus-visible{-webkit-text-stroke:.55px currentColor}
 #v-notes .fine{margin:28px 0 0;font-size:13px;font-style:italic;color:var(--soft)}
 .writing{list-style:none;margin:20px 0 0;padding:0}
 .writing li{margin:0 0 20px}.writing li:last-child{margin:0}.writing a{display:block}
 .writing small{display:block;margin-bottom:2px;font-size:13px;color:var(--soft)}
-.writing a:hover b,.writing a:focus-visible b{font-style:italic}
+
 .writing b{display:block;font-weight:400;font-size:18px;line-height:1.45;color:var(--ink);text-wrap:balance}
 /* on each note's page: date on the right of the back link, then the title */
 .when{font-size:14px;color:var(--soft);white-space:nowrap}.top{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
