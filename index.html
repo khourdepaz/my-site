@@ -56,7 +56,7 @@ h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
 .writing a b{color:var(--soft);transition:transform .35s cubic-bezier(.2,.7,.2,1),color .2s}.writing a:hover b,.writing a:focus-visible b{color:var(--ink)}.writing a:hover b{transform:translateX(6px)}
 /* favorites: each one opens into a little wheel that loops */
 #v-favorites{padding:clamp(28px,9vh,96px) 0 18px}#favs{list-style:none;margin:14px 0 0;padding:0}
-.cat{min-height:44px;display:inline-flex;align-items:center;gap:12px;vertical-align:middle;color:var(--soft);transition:color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}.cat:hover,.open .cat{color:var(--ink)}.cat:hover,.cat:focus-visible{font-style:italic}
+.cat{min-height:44px;display:inline-flex;align-items:center;gap:12px;vertical-align:middle;color:var(--soft);transition:color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}.cat:hover,.open .cat{color:var(--ink)}/* the label leans into italic instead of swapping fonts, so it can ease both ways (9.4deg is the slant of Inter Italic) */.cat>span:last-child{display:inline-block;transform-origin:50% 70%;transition:transform .3s cubic-bezier(.3,0,.2,1)}.cat:hover>span:last-child,.cat:focus-visible>span:last-child{transform:skewX(-9.4deg)}@media(max-width:640px){.cat>span:last-child{transition:transform .3s cubic-bezier(.3,0,.2,1)!important}}
 .wheel{height:0;opacity:0;visibility:hidden;overflow:hidden;transition:height .45s cubic-bezier(.4,0,.2,1),opacity .3s,visibility .45s,margin .45s}
 .open .wheel{height:calc(var(--n)*40px + var(--peek));opacity:1;visibility:visible;margin:2px 0 14px}
 .roll{height:100%;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;outline-offset:-2px!important}.roll::-webkit-scrollbar{display:none}
