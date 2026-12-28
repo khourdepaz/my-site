@@ -47,7 +47,7 @@ h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
 .writing{list-style:none;margin:20px 0 0;padding:0}
 .writing li{margin:0 0 20px}.writing li:last-child{margin:0}.writing a{display:block}
 .writing small{display:block;margin-bottom:2px;font-size:13px;color:var(--soft)}
-.writing a:hover b,.writing a:focus-visible b{font-weight:600}
+.writing a:hover b,.writing a:focus-visible b{font-style:italic}
 .writing b{display:block;font-weight:400;font-size:18px;line-height:1.45;color:var(--ink);text-wrap:balance}
 /* on each note's page: date on the right of the back link, then the title */
 .when{font-size:14px;color:var(--soft);white-space:nowrap}.top{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
@@ -101,7 +101,7 @@ h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
 </section>
 <section id="v-notes" hidden>
   <h1>Notes</h1>
-  <p class="sub" id="takes">If you want to hear more of my takes, check out my <a href="https://x.com/cyra_k" target="_blank" rel="noopener">X</a>.</p>
+  <p class="sub" id="takes">If you want to hear more of my takes, check out my <a href="https://x.com/cyra_k" target="_blank" rel="noopener">X</a>!</p>
   <ul class="writing" id="list"></ul>
   <p class="fine">All views are exclusively my own.</p>
 </section>
@@ -269,8 +269,8 @@ const where=()=>{const h=location.hash.slice(1);if(h.startsWith("note-")){let id
 let here=null,turn=0;
 /* the line under Notes types itself out, at the same pace as the Beli line; the untyped part holds its place so nothing moves */
 let subTick;const typeTakes=on=>{clearTimeout(subTick);const n=$("#takes"),a=typeTakes.a||(typeTakes.a=n.querySelector("a")),pre="If you want to hear more of my takes, check out my ",full=pre.length+2;
- const draw=k=>{const L=pre.length,part=(t,from)=>[t.slice(0,Math.max(0,k-from)),t.slice(Math.max(0,k-from))],[p1,p2]=part(pre,0),out=[p1],cur=el("span",null,"cur"),rest=el("span",null,"rest");if(k>L){out.push(a);if(k>L+1)out.push(".")}if(k<full){rest.append(p2);if(k<=L){const x=el("span","X");rest.append(x)}if(k<=L+1)rest.append(".")}if(on&&k<=full&&k>=0)out.push(cur);out.push(rest);n.replaceChildren(...out)};
- const done=()=>n.replaceChildren(pre,a,".");
+ const draw=k=>{const L=pre.length,part=(t,from)=>[t.slice(0,Math.max(0,k-from)),t.slice(Math.max(0,k-from))],[p1,p2]=part(pre,0),out=[p1],cur=el("span",null,"cur"),rest=el("span",null,"rest");if(k>L){out.push(a);if(k>L+1)out.push("!")}if(k<full){rest.append(p2);if(k<=L){const x=el("span","X");rest.append(x)}if(k<=L+1)rest.append("!")}if(on&&k<=full&&k>=0)out.push(cur);out.push(rest);n.replaceChildren(...out)};
+ const done=()=>n.replaceChildren(pre,a,"!");
  if(!on||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
  let k=0;draw(0);const go=()=>{draw(++k);subTick=setTimeout(k<full?go:done,k<full?38:220)};
  /* wait until the page has actually faded in (including the name intro) */
