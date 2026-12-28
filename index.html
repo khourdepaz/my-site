@@ -77,8 +77,10 @@ h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
 #toast{position:fixed;left:0;right:0;bottom:26px;text-align:center;color:var(--ink);font-size:16px;padding:0 24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}#toast span{display:inline-block;background:var(--bg);padding:8px 14px;border:1px solid var(--line);border-radius:10px}#toast a{font-weight:500;text-decoration:underline;text-underline-offset:4px}#toast.on{opacity:1;visibility:visible}
 /* opening */
 #open{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-items:center;color:var(--ink);font-weight:300;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;transition:opacity .7s ease .5s,visibility 0s 1.2s;cursor:pointer}#open.out{opacity:0;visibility:hidden;pointer-events:none}#otxt{transition:opacity .45s ease}#open.out #otxt{opacity:0}
-@media(max-width:640px){header{padding:10px 24px 0;grid-template-columns:1fr auto;gap:0}nav{grid-row:2;grid-column:1/-1;gap:22px}footer{height:150px}}
+@media(max-width:640px){header{padding:10px 24px 0;grid-template-columns:1fr auto;gap:0}nav{grid-row:2;grid-column:1/-1;gap:22px}footer{height:170px}body{min-height:calc(100lvh + 24px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* phones keep the favorites lists sliding open, even with Reduce Motion on */
+@media(max-width:640px) and (prefers-reduced-motion:reduce){.wheel{transition:height .45s cubic-bezier(.4,0,.2,1),opacity .3s,visibility .45s,margin .45s!important}}
 #v-read #rb p.cite{font-size:14px}#v-read #rb h2{font-size:15px}
 
 #v-read .top .back{align-items:baseline}
@@ -232,7 +234,7 @@ $("#favs").append(...FAVORITES.map(([name,items])=>{const li=el("li"),b=el("butt
  w.append(r);li.append(b,w);b.onclick=()=>open(li);
  if(name==="Restaurants"){const line=" - find me on Beli @cyrak",a=el("a",null,"beli");a.href="https://beliapp.co/app/cyrak";a.target="_blank";a.rel="noopener";a.setAttribute("aria-label","Find me on Beli, @cyrak");li.classList.add("has-line");b.after(a);let tick;
   /* the line types out next to the heading first, then the list opens */
-  li.typeOut=on=>{clearTimeout(tick);a.classList.remove("on");li.classList.remove("typing");if(!on)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){a.textContent=line;return}a.textContent="";a.classList.add("on");li.classList.add("typing");let k=0;const go=()=>{a.textContent=line.slice(0,++k);if(k<line.length)tick=setTimeout(go,38);else tick=setTimeout(()=>{a.classList.remove("on");li.classList.remove("typing");li.mid()},220)};tick=setTimeout(go,120)}}if(!loop)return li;
+  li.typeOut=on=>{clearTimeout(tick);a.classList.remove("on");li.classList.remove("typing");if(!on)return;if(matchMedia("(prefers-reduced-motion: reduce) and (min-width: 641px)").matches){a.textContent=line;return}a.textContent="";a.classList.add("on");li.classList.add("typing");let k=0;const go=()=>{a.textContent=line.slice(0,++k);if(k<line.length)tick=setTimeout(go,38);else tick=setTimeout(()=>{a.classList.remove("on");li.classList.remove("typing");li.mid()},220)};tick=setTimeout(go,120)}}if(!loop)return li;
  li.classList.add("loop");r.tabIndex=0;r.setAttribute("role","group");r.setAttribute("aria-label",name+", scroll for more");const span=n*ROW,H=3*ROW+44,home=(copies>>1)*span+ROW/2-H/2;let idle,last=-1;
  const mark=()=>{const i=Math.floor((r.scrollTop+r.clientHeight/2)/ROW);if(i===last)return;r.children[last]?.classList.remove("at");r.children[i]?.classList.add("at");last=i};
  li.mid=()=>{r.scrollTop=home+H/2-r.clientHeight/2;mark()};w.addEventListener("transitionend",e=>{if(e.propertyName==="height")mark()});
