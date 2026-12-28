@@ -43,7 +43,7 @@ html{overflow-x:clip}body{width:100vw}main,footer{transition:opacity .5s cubic-b
 #v-notes,#v-read{padding:clamp(28px,9vh,96px) 0 70px}
 h1{font-weight:500;font-size:17px;line-height:1.65;color:var(--ink);margin:0;text-wrap:balance}
 h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
-#v-notes .sub{margin:2px 0 0;font-size:14px;color:var(--soft);text-wrap:balance}.sub a{color:inherit;padding:8px 4px;margin:0 -4px}.sub a:hover,.sub a:focus-visible{-webkit-text-stroke:.55px currentColor}
+#v-notes .sub{margin:2px 0 0;font-size:14px;color:var(--soft);text-wrap:balance}.sub a{color:inherit;padding:8px 4px;margin:0 -4px;transition:color .2s}.sub a:hover,.sub a:focus-visible{color:var(--ink)}
 #v-notes .fine{margin:28px 0 0;font-size:13px;font-style:italic;color:var(--soft)}
 .writing{list-style:none;margin:20px 0 0;padding:0}
 .writing li{margin:0 0 20px}.writing li:last-child{margin:0}.writing a{display:block}
@@ -53,7 +53,7 @@ h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
 /* on each note's page: date on the right of the back link, then the title */
 .when{font-size:14px;color:var(--soft);white-space:nowrap}.top{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
 #v-read{font-size:15px}#v-read .head h1{font-size:18px;line-height:1.45}#v-read .when{font-size:13px}
-.writing a b{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.writing a:hover b{transform:translateX(6px)}
+.writing a b{color:var(--soft);transition:transform .35s cubic-bezier(.2,.7,.2,1),color .2s}.writing a:hover b,.writing a:focus-visible b{color:var(--ink)}.writing a:hover b{transform:translateX(6px)}
 /* favorites: each one opens into a little wheel that loops */
 #v-favorites{padding:clamp(28px,9vh,96px) 0 18px}#favs{list-style:none;margin:14px 0 0;padding:0}
 .cat{min-height:44px;display:inline-flex;align-items:center;gap:12px;vertical-align:middle;color:var(--soft);transition:color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}.cat:hover,.open .cat{color:var(--ink)}.open .cat{font-weight:500}.cat:hover,.cat:focus-visible{font-style:italic}
