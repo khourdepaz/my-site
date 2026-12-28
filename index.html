@@ -36,13 +36,14 @@ html{overflow-x:clip}body{width:100vw}main,footer{transition:opacity .5s cubic-b
 #hi{display:inline-flex;flex-wrap:wrap;gap:0 .5em;color:var(--hi)}
 .fa{font-family:Vazirmatn,Tahoma,sans-serif}
 .icons{margin-top:1.5em;display:flex;gap:10px}
-.icons a{width:44px;height:44px;display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.icons a:first-child{margin-left:-3px}.icons a:hover{transform:translateY(-3px) rotate(-3deg)}.icons canvas{width:38px;height:38px;display:block;grid-area:1/1;transition:opacity .3s}.icons canvas+canvas{opacity:0}.icons a:hover canvas+canvas,.icons a:focus-visible canvas+canvas,.icons a:active canvas+canvas{opacity:1}.icons a:hover canvas:first-child,.icons a:focus-visible canvas:first-child,.icons a:active canvas:first-child{opacity:0;transition-delay:.12s}
+.icons a{width:44px;height:44px;display:grid;place-items:center}.icons a:first-child{margin-left:-3px}.icons canvas{width:38px;height:38px;display:block;grid-area:1/1;will-change:transform,opacity;backface-visibility:hidden;transition:transform .5s cubic-bezier(.25,.8,.35,1),opacity .15s}.icons canvas+canvas{opacity:0;transition:transform .5s cubic-bezier(.25,.8,.35,1),opacity .35s .1s}
+/* the picture moves, not the link, so the pointer can't fall off it; springy going up, a plain glide coming back */
+.icons a:hover canvas{transform:translateY(-3px) rotate(-3deg)}.icons a:hover canvas+canvas,.icons a:focus-visible canvas+canvas,.icons a:active canvas+canvas{opacity:1;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}.icons a:hover canvas:first-child,.icons a:focus-visible canvas:first-child,.icons a:active canvas:first-child{opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s .12s}
 /* notes */
 #v-notes,#v-read{padding:clamp(28px,9vh,96px) 0 70px}
 h1{font-weight:500;font-size:17px;line-height:1.65;color:var(--ink);margin:0;text-wrap:balance}
 h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
 #v-notes .sub{margin:2px 0 0;font-size:14px;color:var(--soft);text-wrap:balance}.sub a{color:inherit;padding:8px 4px;margin:0 -4px}.sub a:hover,.sub a:focus-visible{font-weight:600}
-.sub .rest{visibility:hidden}.sub .cur{position:relative}.sub .cur::after{content:"";position:absolute;left:1px;bottom:.05em;width:1.5px;height:1em;background:currentColor}
 #v-notes .fine{margin:28px 0 0;font-size:13px;font-style:italic;color:var(--soft)}
 .writing{list-style:none;margin:20px 0 0;padding:0}
 .writing li{margin:0 0 20px}.writing li:last-child{margin:0}.writing a{display:block}
@@ -101,7 +102,7 @@ h2{font-weight:400;font-size:16px;color:var(--soft);margin:0 0 10px}
 </section>
 <section id="v-notes" hidden>
   <h1>Notes</h1>
-  <p class="sub" id="takes">If you want to hear more of my takes, check out my <a href="https://x.com/cyra_k" target="_blank" rel="noopener">X</a>!</p>
+  <p class="sub">If you want to hear more of my takes, check out my <a href="https://x.com/cyra_k" target="_blank" rel="noopener">X</a>.</p>
   <ul class="writing" id="list"></ul>
   <p class="fine">All views are exclusively my own.</p>
 </section>
@@ -267,15 +268,7 @@ const list=()=>$("#list").replaceChildren(...posts().map(p=>{const li=el("li"),a
 const read=p=>{$("#rt").textContent=p.title;$("#rd").textContent=when(p);const under=p.note||p.dek||"";$("#rk").textContent=under;$("#rk").hidden=!under;$("#rt").parentNode.style.marginBottom=under?"":"28px";const b=$("#rb");b.replaceChildren(...String(p.body||"").split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean).map(t=>t.startsWith("## ")?el("h2",t.slice(3)):t.startsWith("> ")?para(p,t.slice(2),"cite"):para(p,t)));if(ok(p.link)){const q=el("p"),a=el("a","Read the full piece");a.href=p.link;a.target="_blank";a.rel="noopener";q.append(a);b.append(q)}};
 const where=()=>{const h=location.hash.slice(1);if(h.startsWith("note-")){let id="";try{id=decodeURIComponent(h.slice(5))}catch(e){}const p=posts().find(x=>x.id===id);return p?["read",p]:["notes"]}if(h==="tulip")return["red"];return[h==="notes"||h==="favorites"?h:"home"]};
 let here=null,turn=0;
-/* the line under Notes types itself out, at the same pace as the Beli line; the untyped part holds its place so nothing moves */
-let subTick;const typeTakes=on=>{clearTimeout(subTick);const n=$("#takes"),a=typeTakes.a||(typeTakes.a=n.querySelector("a")),pre="If you want to hear more of my takes, check out my ",full=pre.length+2;
- const draw=k=>{const L=pre.length,part=(t,from)=>[t.slice(0,Math.max(0,k-from)),t.slice(Math.max(0,k-from))],[p1,p2]=part(pre,0),out=[p1],cur=el("span",null,"cur"),rest=el("span",null,"rest");if(k>L){out.push(a);if(k>L+1)out.push("!")}if(k<full){rest.append(p2);if(k<=L){const x=el("span","X");rest.append(x)}if(k<=L+1)rest.append("!")}if(on&&k<=full&&k>=0)out.push(cur);out.push(rest);n.replaceChildren(...out)};
- const done=()=>n.replaceChildren(pre,a,"!");
- if(!on||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
- let k=0;draw(0);const go=()=>{draw(++k);subTick=setTimeout(k<full?go:done,k<full?38:220)};
- /* wait until the page has actually faded in (including the name intro) */
- const wait=()=>{const m=$("main").classList;subTick=m.contains("away")||m.contains("below")?setTimeout(wait,100):setTimeout(go,120)};subTick=setTimeout(wait,0)};
-const show=(v,p)=>{here=v;typeTakes(v==="notes");if(p)read(p);for(const n of["home","notes","favorites","read","red"])$("#v-"+n).hidden=n!==v;scrollTo(0,0);if(v==="favorites")for(const x of $("#favs").children){x.classList.remove("open");x.firstChild.setAttribute("aria-expanded","false");x.typeOut?.(false)}};
+const show=(v,p)=>{here=v;if(p)read(p);for(const n of["home","notes","favorites","read","red"])$("#v-"+n).hidden=n!==v;scrollTo(0,0);if(v==="favorites")for(const x of $("#favs").children){x.classList.remove("open");x.firstChild.setAttribute("aria-expanded","false");x.typeOut?.(false)}};
 const route=()=>{const[v,p]=where(),my=++turn,m=$("main"),f=$("footer"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+(v==="read"?"notes":v)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  if(here===null||calm)return show(v,p);
